@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 
-mongoose.connect('mongodb://127.0.0.1:27017/company')
+mongoose.connect('mongodb://127.0.0.1:27017/myDatabases')
 .then(() => console.log('MongoDB Connected'))
 .catch((err) => console.log(err));
 
@@ -21,7 +21,7 @@ const employeeSchema = new mongoose.Schema({
 });
 
 
-const Employee = mongoose.model('Employee', employeeSchema);
+const Employee = mongoose.model('Employees', employeeSchema);
 
 
 app.get('/employees', async (req, res) => {
